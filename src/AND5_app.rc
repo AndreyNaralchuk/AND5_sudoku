@@ -1,0 +1,35 @@
+#include <windows.h>
+#include "AND5_resource.h"
+
+// The icon is in src, so a clean clone builds. Drawn after the design AND5_sudoku.jpeg.
+IDI_APP ICON "AND5_sudoku.ico"
+
+IDR_MENU MENU
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&Open...\tCtrl+O", IDM_FILE_OPEN
+        MENUITEM "&Save...\tCtrl+S", IDM_FILE_SAVE
+        MENUITEM SEPARATOR
+        MENUITEM "E&xit", IDM_FILE_EXIT
+    END
+    POPUP "&Sudoku"
+    BEGIN
+        MENUITEM "&New\tCtrl+N", IDM_SDK_NEW
+        MENUITEM "&Example", IDM_SDK_EXAMPLE
+        MENUITEM SEPARATOR
+        MENUITEM "&Solve\tF5", IDM_SDK_SOLVE
+    END
+    POPUP "&Help"
+    BEGIN
+        MENUITEM "&About", IDM_HELP_ABOUT
+    END
+END
+
+IDR_ACCEL ACCELERATORS
+BEGIN
+    "O", IDM_FILE_OPEN, VIRTKEY, CONTROL
+    "S", IDM_FILE_SAVE, VIRTKEY, CONTROL
+    "N", IDM_SDK_NEW, VIRTKEY, CONTROL
+    VK_F5, IDM_SDK_SOLVE, VIRTKEY
+END

@@ -1,0 +1,13 @@
+#pragma once
+
+#define IDI_APP 100
+#define IDR_MENU 101
+#define IDR_ACCEL 102
+
+#define IDM_FILE_OPEN 40001
+#define IDM_FILE_SAVE 40002
+#define IDM_FILE_EXIT 40003
+#define IDM_SDK_NEW 40011
+#define IDM_SDK_EXAMPLE 40012
+#define IDM_SDK_SOLVE 40013
+#define IDM_HELP_ABOUT 40021
