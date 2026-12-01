@@ -15,6 +15,16 @@ A small Windows sudoku solver. One window with a 9 x 9 grid and a menu. You type
 
 **Status: working.** Built with MSVC, `/W4`, 0 warnings. The solver is tested on 7 puzzles, the window with screenshots. A real mouse click and a real DPI change are not tested yet.
 
+## 📥 Download
+
+You can download the latest stable version of the program on the releases page:
+
+[![Download Latest Release](https://img.shields.io/github/v/release/AndreyNaralchuk/AND5_sudoku?style=for-the-badge&label=Download&logo=github)](https://github.com/AndreyNaralchuk/AND5_sudoku/releases/latest)
+
+| Platform | File | Note |
+| :--- | :--- | :--- |
+| **Windows** | [`sudoku.exe`](https://github.com/AndreyNaralchuk/AND5_sudoku/releases/latest/download/sudoku.exe) | Windows 10 and later, x64, one file, no installer |
+
 ## UI example
 
 Open a file or type the digits, then press F5.
@@ -26,6 +36,8 @@ Open a file or type the digits, then press F5.
 - The line below the grid: the result (unique solution, more solutions, no solution, error).
 
 ## Quick start
+
+Download `sudoku.exe` (see [Download](#-download)) and start it, or build from the source:
 
 ```powershell
 cmake -S . -B build -G "Visual Studio 17 2022" -A x64
