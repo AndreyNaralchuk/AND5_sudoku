@@ -15,8 +15,13 @@ BEGIN
     END
     POPUP "&Sudoku"
     BEGIN
-        MENUITEM "&New\tCtrl+N", IDM_SDK_NEW
-        MENUITEM "&Example", IDM_SDK_EXAMPLE
+        MENUITEM "&Clear\tCtrl+N", IDM_SDK_CLEAR
+        POPUP "&Generate New"
+        BEGIN
+            MENUITEM "&Easy", IDM_SDK_GEN_EASY
+            MENUITEM "&Middle", IDM_SDK_GEN_MIDDLE
+            MENUITEM "&Hard", IDM_SDK_GEN_HARD
+        END
         MENUITEM SEPARATOR
         MENUITEM "&Solve\tF5", IDM_SDK_SOLVE
     END
@@ -30,6 +35,6 @@ IDR_ACCEL ACCELERATORS
 BEGIN
     "O", IDM_FILE_OPEN, VIRTKEY, CONTROL
     "S", IDM_FILE_SAVE, VIRTKEY, CONTROL
-    "N", IDM_SDK_NEW, VIRTKEY, CONTROL
+    "N", IDM_SDK_CLEAR, VIRTKEY, CONTROL
     VK_F5, IDM_SDK_SOLVE, VIRTKEY
 END

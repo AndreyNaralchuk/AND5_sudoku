@@ -8,22 +8,6 @@
 static WCHAR gl_MainStatus[AND5_MAIN_STATUS_CCH];
 static PCWSTR gl_MainFile;      // file from the command line, opened in WM_CREATE
 
-// Example from the help text of the 2019 console version.
-static const AND5_SDK_GRID gl_MainExample =
-{
-    {
-        { 1, 7, 0, 2, 0, 0, 0, 0, 4 },
-        { 5, 0, 6, 4, 0, 0, 0, 9, 0 },
-        { 0, 0, 0, 0, 5, 0, 8, 0, 0 },
-        { 0, 0, 0, 0, 2, 6, 0, 0, 0 },
-        { 7, 0, 2, 0, 0, 0, 9, 0, 8 },
-        { 0, 0, 0, 8, 7, 0, 0, 0, 0 },
-        { 0, 0, 1, 0, 6, 0, 0, 0, 0 },
-        { 0, 5, 0, 0, 0, 4, 7, 0, 2 },
-        { 2, 0, 0, 0, 0, 9, 0, 6, 1 }
-    }
-};
-
 static VOID AND5_MainSetStatus(_In_ HWND p_Window, _In_ _Printf_format_string_ PCWSTR p_Format, ...)
 {
     va_list args;
@@ -133,7 +117,7 @@ static VOID AND5_MainSolve(_In_ HWND p_Window)
         return;
     }
 
-    if (!AND5_SdkSolve(&grid, &result))
+    if (!AND5_gl_sudoku(&grid, &result))
     {
         AND5_MainSetStatus(p_Window, L"Not enough memory.");
         return;
@@ -160,6 +144,19 @@ static VOID AND5_MainEdit(_In_ HWND p_Window, _In_ WCHAR p_Char)
         AND5_MainSetStatus(p_Window, AND5_MAIN_TEXT_EDIT);
 }
 
+static VOID AND5_MainGenerate(_In_ HWND p_Window, _In_ AND5_GEN_LEVEL p_Level, _In_ PCWSTR p_Name)
+{
+    AND5_SDK_GRID grid;
+    ULONG digits;
+    HCURSOR cursor = SetCursor(LoadCursorW(NULL, IDC_WAIT));
+
+    digits = AND5_GenNew(p_Level, &grid);
+    SetCursor(cursor);
+
+    AND5_GridLoad(&grid);
+    AND5_MainSetStatus(p_Window, L"New %s sudoku, %lu digits. F5 solves.", p_Name, digits);
+}
+
 static VOID AND5_MainCommand(_In_ HWND p_Window, _In_ UINT p_Id)
 {
     AND5_SDK_GRID empty = { 0 };
@@ -175,13 +172,18 @@ static VOID AND5_MainCommand(_In_ HWND p_Window, _In_ UINT p_Id)
     case IDM_FILE_EXIT:
         DestroyWindow(p_Window);
         break;
-    case IDM_SDK_NEW:
+    case IDM_SDK_CLEAR:
         AND5_GridLoad(&empty);
         AND5_MainSetStatus(p_Window, AND5_MAIN_TEXT_START);
         break;
-    case IDM_SDK_EXAMPLE:
-        AND5_GridLoad(&gl_MainExample);
-        AND5_MainSetStatus(p_Window, L"Example of the 2019 version. F5 solves.");
+    case IDM_SDK_GEN_EASY:
+        AND5_MainGenerate(p_Window, AND5_GenEasy, L"Easy");
+        break;
+    case IDM_SDK_GEN_MIDDLE:
+        AND5_MainGenerate(p_Window, AND5_GenMiddle, L"Middle");
+        break;
+    case IDM_SDK_GEN_HARD:
+        AND5_MainGenerate(p_Window, AND5_GenHard, L"Hard");
         break;
     case IDM_SDK_SOLVE:
         AND5_MainSolve(p_Window);

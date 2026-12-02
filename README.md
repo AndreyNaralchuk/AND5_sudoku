@@ -11,7 +11,7 @@ Full description: [docs/README_FULL.md](docs/README_FULL.md).
 
 <hr>
 
-A small Windows sudoku solver. One window with a 9 x 9 grid and a menu. You type the digits or open a text file, press F5, and the program shows the solution. The solver is the logic of the 2019 console version (`sudoku.c`), ported to C.
+A small Windows sudoku solver. One window with a 9 x 9 grid and a menu. You type the digits or open a text file, press F5, and the program shows the solution. The solver is the logic of the 2019 console version, ported to C. The logic was first written in [`docs/sudoku.c`](docs/sudoku.c).
 
 **Status: working.** Built with MSVC, `/W4`, 0 warnings. The solver is tested on 7 puzzles, the window with screenshots. A real mouse click and a real DPI change are not tested yet.
 
@@ -53,8 +53,8 @@ Then press F5.
 |---|---|
 | File → Open... (Ctrl+O) | Open a sudoku file |
 | File → Save... (Ctrl+S) | Save the grid (with the solution, if it is shown) |
-| Sudoku → New (Ctrl+N) | Empty grid |
-| Sudoku → Example | Example of the 2019 version |
+| Sudoku → Clear (Ctrl+N) | Empty grid |
+| Sudoku → Generate New → Easy / Middle / Hard | New random sudoku with one solution: 38 / 30 / 24 digits |
 | Sudoku → Solve (F5) | Solve |
 | Help → About | About window |
 

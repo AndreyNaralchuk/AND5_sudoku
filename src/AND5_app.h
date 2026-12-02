@@ -10,7 +10,7 @@
 #define AND5_APP_TITLE L"Sudoku"
 #define AND5_APP_ABOUT_TEXT L"Sudoku solver created by Andrey Naralchuk.\nLogic 2019, Win32 UI 2026.\nCopyright 2026."
 #define AND5_SDK_SIZE 9
-#define AND5_SDK_MAX_NODES 2000
+#define AND5_SDK_MAX_NODES 100      // gl_max_reserved_ID of the 2019 version
 #define AND5_MAIN_STATUS_CCH 128
 
 typedef struct _AND5_SDK_GRID
@@ -28,7 +28,17 @@ typedef struct _AND5_SDK_RESULT
 
 // AND5_sudoku.cpp (C code, compiled as C)
 BOOL AND5_SdkIsValid(_In_ const AND5_SDK_GRID *p_Grid);
-BOOL AND5_SdkSolve(_In_ const AND5_SDK_GRID *p_Grid, _Out_ PAND5_SDK_RESULT p_Result);
+BOOL AND5_gl_sudoku(_In_ const AND5_SDK_GRID *p_Grid, _Out_ PAND5_SDK_RESULT p_Result);
+
+// AND5_gen.c
+typedef enum _AND5_GEN_LEVEL
+{
+    AND5_GenEasy,
+    AND5_GenMiddle,
+    AND5_GenHard
+} AND5_GEN_LEVEL;
+
+ULONG AND5_GenNew(_In_ AND5_GEN_LEVEL p_Level, _Out_ PAND5_SDK_GRID p_Grid);   // returns the count of digits
 
 // AND5_file.c
 BOOL AND5_FileLoad(_In_ PCWSTR p_Path, _Out_ PAND5_SDK_GRID p_Grid);

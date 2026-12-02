@@ -11,7 +11,7 @@ Short version: [README.md](../README.md).
 
 <hr>
 
-A small Windows sudoku solver. One window with a 9 x 9 grid and a menu. You type the digits or open a text file, press F5, and the program shows the solution. The solver is the logic of the 2019 console version (`sudoku.c`, C++), ported to C17 and the AND5 code style.
+A small Windows sudoku solver. One window with a 9 x 9 grid and a menu. You type the digits or open a text file, press F5, and the program shows the solution. The solver is the logic of the 2019 console version, ported to C17 and the AND5 code style. The logic was first written in [`docs/sudoku.c`](sudoku.c) (C++).
 
 **Status: working.** Built with MSVC, `/W4`, 0 warnings. The solver and the file module are tested with console test programs, the window with screenshots (see [Test results](#test-results-2026-12-02)). A real mouse click and a real DPI change are not tested yet.
 
@@ -38,7 +38,7 @@ A small Windows sudoku solver. One window with a 9 x 9 grid and a menu. You type
 
 ## UI example
 
-The window after Sudoku → Example and F5:
+The window after a sudoku is loaded and F5 (screenshot of an older version):
 
 ![UI example: Sudoku window with a solved puzzle](UI_example.png)
 
@@ -56,21 +56,31 @@ The window after Sudoku → Example and F5:
 |---|---|
 | `sudoku.c` (2019-09-11) | C++ (`iostream`, `vector`, `string`) in a file with the extension `.c`. Console program: `sudoku.exe -input_file=<file>`, prints all solutions. |
 
-The file stays in the project root without change. It is not in the build.
+The file is in `docs\sudoku.c` without change. It is not in the build.
+
+The functions of `AND5_sudoku.cpp` have the names of `sudoku.c` with the prefix `AND5_`.
 
 | 2019 function | New function (`AND5_sudoku.cpp`) |
 |---|---|
-| `step_1_1` (`step_1_1_fill_gl_V`, `step_1_1_check_corrections`) | `AND5_SdkFillAndSet` (`AND5_SdkFillMarks`, `AND5_SdkBlockSingles`) |
-| `step_2_1` | `AND5_SdkPointingPairs` |
-| `step_2_2` | `AND5_SdkBlockSingles` |
-| `step_2_3` | `AND5_SdkNakedSingles` |
-| `step_3_1` | `AND5_SdkHiddenPairs` |
-| `attach_correction` | `AND5_SdkSet` |
-| `gl_do_calculation` | `AND5_SdkCalculate` |
-| `gl_check_solution` | `AND5_SdkCheck` |
-| `gl_populate_middle_solutions` | `AND5_SdkExpand` |
-| `gl_prepare_calculation` | `AND5_SdkFindNew` |
-| `gl_sudoku` | `AND5_SdkSolve` |
+| `block_to_coordinates` | `AND5_block_to_coordinates` |
+| `is_row_contains`, `is_col_contains`, `is_block_contains` | `AND5_is_row_contains`, `AND5_is_col_contains`, `AND5_is_block_contains` |
+| `do_V_del_char` | `AND5_do_V_del_char` |
+| `attach_correction` | `AND5_attach_correction` |
+| `step_1_1` (`step_1_1_clear_gl_V`, `step_1_1_check_corrections` are in it) | `AND5_step_1_1` |
+| `step_1_1_fill_gl_V` | `AND5_step_1_1_fill_gl_V` |
+| `step_1_1_check_block` | `AND5_step_1_1_check_block` |
+| `step_2_1` | `AND5_step_2_1` |
+| `step_2_1_num_contained_in_block` | `AND5_step_2_1_num_contained_in_block` |
+| `step_2_1_if_they_are_in_one_line` (`step_2_1_do_correction` is in it) | `AND5_step_2_1_if_they_are_in_one_line` |
+| `step_2_2` (`step_2_2_fill_num_in_block` is in it) | `AND5_step_2_2` |
+| `step_2_3` | `AND5_step_2_3` |
+| `step_3_1` | `AND5_step_3_1` |
+| `step_3_1_correct_naked_pairs` (`step_3_1_is_block_contains_3` is in it) | `AND5_step_3_1_correct_naked_pairs` |
+| `gl_do_calculation` | `AND5_gl_do_calculation` |
+| `gl_check_solution` | `AND5_gl_check_solution` |
+| `gl_populate_middle_solutions` | `AND5_gl_populate_middle_solutions` |
+| `gl_prepare_calculation` | `AND5_gl_prepare_calculation` |
+| `gl_sudoku` | `AND5_gl_sudoku` |
 | `gl_read_input_file` | `AND5_FileLoad` (`AND5_file.c`) |
 | `log_print_matrix`, `gl_print_result` | `AND5_GridPaint` (`AND5_grid.c`) and the status line |
 
@@ -98,8 +108,10 @@ Fixed in the port: 1 to 8. Item 9: the limit is now 2000 nodes, and the status t
 | File → Open... | Ctrl+O | Open a sudoku file. A bad file: message "File is not a sudoku (81 digits 0-9 are necessary)" |
 | File → Save... | Ctrl+S | Save the grid in the 2019 format. The solution is saved too, if it is shown |
 | File → Exit | | Close the program |
-| Sudoku → New | Ctrl+N | Empty grid |
-| Sudoku → Example | | Example of the 2019 help text |
+| Sudoku → Clear | Ctrl+N | Empty grid |
+| Sudoku → Generate New → Easy | | New random sudoku, 38 digits, one solution (`AND5_gen.c`) |
+| Sudoku → Generate New → Middle | | New random sudoku, 30 digits, one solution |
+| Sudoku → Generate New → Hard | | New random sudoku, 24 digits, one solution (the best of 30 tries) |
 | Sudoku → Solve | F5 | Solve the digits of the user |
 | Help → About | | About window |
 
@@ -142,7 +154,7 @@ Status texts after F5:
 | Tree | Fixed array of `AND5_SDK_MAX_NODES` = 2000 nodes, one `HeapAlloc` (about 500 KB). No pointers into a growing array. |
 | Order | As in 2019: the last node that is not calculated goes first (depth first). All solutions are counted. |
 | File format | The 2019 format (`1,7,0,...`), also `.` and a printed grid. Save writes the 2019 format. |
-| Original source | `sudoku.c` stays in the root without change, as the reference. |
+| Original source | `docs\sudoku.c` stays without change, as the reference. The logic was first written there. |
 | Solver file name | `AND5_sudoku.cpp`. The code is C17. `CMakeLists.txt` compiles it as C (`LANGUAGE C`, MSVC `/TC`). As C++ it does not build: the result of `HeapAlloc` (`void *`) needs a cast. |
 
 ---
@@ -168,8 +180,8 @@ AND5_sudoku\
 ├── CMakeLists.txt
 ├── README.md                    short description
 ├── LICENSE                      MIT License
-├── sudoku.c                     2019 console version (C++), reference only, not in the build
 ├── docs\
+│   ├── sudoku.c                 2019 console version (C++): the logic was first written here. Reference only, not in the build
 │   ├── README_FULL.md           full description (this file)
 │   ├── UI_example.png           screenshot of the window
 │   └── AND5_sudoku_EXAMPLE.txt  example sudoku file
@@ -181,6 +193,7 @@ AND5_sudoku\
     ├── AND5_grid.c              drawing of the grid, keyboard and mouse, given and solved digits
     ├── AND5_sudoku.cpp          solver: logic steps and tree of guesses (C code, compiled as C)
     ├── AND5_file.c              read and write a sudoku file
+    ├── AND5_gen.c               generate a new sudoku (Easy, Middle, Hard)
     ├── AND5_resource.h          ids of the icon, menu and commands
     ├── AND5_app.rc              icon, menu, accelerators
     ├── AND5_sudoku.ico          program icon: 9 sizes (16 to 256 px), drawn for each size, transparent corners
@@ -231,17 +244,17 @@ Rules:
 
 ## Solver
 
-One run of `AND5_SdkSolve`:
+One run of `AND5_gl_sudoku`:
 
 1. The root node gets the digits of the user.
-2. Calculate the last node that is not calculated (`AND5_SdkCalculate`). The 5 steps run again while they set new digits:
+2. Calculate the last node that is not calculated (`AND5_gl_do_calculation`). The 5 steps run again while they set new digits:
    1. `step_1_1`: fresh candidates, then block singles (a digit with one place in a block), again while something is set.
    2. `step_2_1`: pointing pairs (a digit with two places in a block on one line is removed from the rest of the line).
    3. `step_2_2`: block singles with the new candidates.
    4. `step_2_3`: naked singles (a cell with one candidate).
    5. `step_3_1`: hidden pairs (two digits with the same two places in a block; the two cells keep only these digits).
-3. Check the node (`AND5_SdkCheck`): contradiction → dead, all cells set → solved, else → middle.
-4. A middle node gets one child per candidate of the cell with the fewest candidates (`AND5_SdkExpand`).
+3. Check the node (`AND5_gl_check_solution`): contradiction → dead, all cells set → solved, else → middle.
+4. A middle node gets one child per candidate of the cell with the fewest candidates (`AND5_gl_populate_middle_solutions`).
 5. Go to step 2 until no node is left, or the limit of 2000 nodes is reached.
 
 The first solution is shown, all solutions are counted. Two children always differ in one cell, so a solution is never counted two times.
@@ -343,7 +356,7 @@ classDiagram
 - `Marks`: candidates of an empty cell, bit d = digit d (`gl_V` in 2019). 0 for a set cell.
 - `Given`: TRUE = digit of the user (black), FALSE = solved digit (blue) or empty.
 - `AND5_SDK_STATE` values in 2019 (`calc_decision`): New = -1, Middle = 1, Dead = 2, Solved = 3.
-- Memory: the tree is one `HeapAlloc` of 2000 `AND5_SDK_NODE`, released at the end of `AND5_SdkSolve`.
+- Memory: the tree is one `HeapAlloc` of 2000 `AND5_SDK_NODE`, released at the end of `AND5_gl_sudoku`.
 
 ### Life cycle
 
@@ -354,7 +367,7 @@ stateDiagram-v2
     Idle --> Edit : WM_CHAR, WM_KEYDOWN, WM_LBUTTONDOWN
     Edit --> Idle : AND5_GridChar / AND5_GridKey / AND5_GridClick
     Idle --> Solve : F5
-    Solve --> Idle : AND5_SdkSolve + status
+    Solve --> Idle : AND5_gl_sudoku + status
     Idle --> FileIO : Ctrl+O, Ctrl+S
     FileIO --> Idle : AND5_FileLoad / AND5_FileSave
     Idle --> Idle : WM_DPICHANGED / AND5_MainResize
@@ -374,18 +387,18 @@ stateDiagram-v2
 
 ### Solve
 
-Source: `AND5_MainSolve` in `AND5_main.c`, `AND5_SdkSolve` in `AND5_sudoku.cpp`.
+Source: `AND5_MainSolve` in `AND5_main.c`, `AND5_gl_sudoku` in `AND5_sudoku.cpp`.
 
 ```mermaid
 flowchart TD
     A["F5<br/>AND5_MainSolve"] --> B{"AND5_SdkIsValid"}
     B -->|no| X["status<br/>A digit is two times"]
     B -->|yes| C["root node<br/>digits of the user"]
-    C --> D["AND5_SdkExpand<br/>each middle node"]
-    D --> E{"node not calculated?<br/>AND5_SdkFindNew"}
+    C --> D["AND5_gl_populate_middle_solutions<br/>each middle node"]
+    D --> E{"node not calculated?<br/>AND5_gl_prepare_calculation"}
     E -->|no| R["result<br/>first solution, count, Complete"]
-    E -->|yes| F["AND5_SdkCalculate<br/>step_1_1 ... step_3_1"]
-    F --> G{"AND5_SdkCheck"}
+    E -->|yes| F["AND5_gl_do_calculation<br/>step_1_1 ... step_3_1"]
+    F --> G{"AND5_gl_check_solution"}
     G -->|dead| D
     G -->|middle| D
     G -->|solved| H["count, keep the first"]

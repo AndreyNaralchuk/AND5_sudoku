@@ -13,6 +13,7 @@ add_executable(AND5_sudoku WIN32
     src/AND5_grid.c
     src/AND5_sudoku.cpp
     src/AND5_file.c
+    src/AND5_gen.c
     src/AND5_app.h
     src/AND5_resource.h
     src/AND5_app.rc
