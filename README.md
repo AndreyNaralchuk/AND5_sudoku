@@ -11,7 +11,7 @@ Full description: [docs/README_FULL.md](docs/README_FULL.md).
 
 <hr>
 
-A small Windows sudoku solver. One window with a 9 x 9 grid and a menu. You type the digits or open a text file, press F5, and the program shows the solution. The solver is the logic of the 2019 console version, ported to C. The logic was first written in [`docs/sudoku.c`](docs/sudoku.c).
+A small Windows sudoku solver. One window with a 9 x 9 grid and a menu. You type the digits or open a text file, press F5, and the program shows the solution. The solver is the logic of the 2019 console version, ported to C. The logic was first written in 2019 [`docs/sudoku.c`](docs/sudoku.c).
 
 **Status: working.** Built with MSVC, `/W4`, 0 warnings. The solver is tested on 7 puzzles, the window with screenshots. A real mouse click and a real DPI change are not tested yet.
 
