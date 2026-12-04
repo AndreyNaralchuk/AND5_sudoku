@@ -21,9 +21,9 @@ You can download the latest stable version of the program on the releases page:
 
 [![Download Latest Release](https://img.shields.io/github/v/release/AndreyNaralchuk/AND5_sudoku?style=for-the-badge&label=Download&logo=github)](https://github.com/AndreyNaralchuk/AND5_sudoku/releases/latest)
 
-| Platform | File | Note |
-| :--- | :--- | :--- |
-| **Windows** | [`sudoku.exe`](https://github.com/AndreyNaralchuk/AND5_sudoku/releases/latest/download/sudoku.exe) | Windows 10 and later, x64, one file, no installer |
+| Platform | File | Size | Note |
+| :--- | :--- | ---: | :--- |
+| **Windows** | [`sudoku.exe`](https://github.com/AndreyNaralchuk/AND5_sudoku/releases/latest/download/sudoku.exe) | 264 KB | Windows 10 and later, x64, one file, no installer |
 
 ## UI example
 
